@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VLSM Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <div class="logo">IP</div>
+      <div class="logo-text">
+        <h1>VLSM Calculator</h1>
+        <span>Variable Length Subnet Mask - IPv4</span>
+      </div>
+      <div class="header-actions">
+        <div class="theme-switch" aria-label="Tema de pantalla">
+          <button class="theme-option active" type="button" data-theme-option="dark" aria-pressed="true">
+            Negro
+          </button>
+          <button class="theme-option" type="button" data-theme-option="light" aria-pressed="false">
+            Blanco
+          </button>
+        </div>
+        <div class="header-badge">LOCAL - v2.1</div>
+      </div>
+    </header>
+
+    <main class="form-top">
+      <div class="section-label">Configuracion de red</div>
+
+      <section class="card">
+        <div class="input-row">
+          <div class="field">
+            <label for="network">Red base (CIDR)</label>
+            <input type="text" id="network" placeholder="ej. 192.168.1.0/24" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+      </section>
+
+      <div class="section-label section-spaced">Subredes requeridas</div>
+
+      <section class="card">
+        <div id="subnets-container"></div>
+        <div class="btn-row">
+          <button class="btn btn-outline" type="button" id="add-subnet-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Agregar subred
+          </button>
+          <button class="btn btn-ghost" type="button" id="example-btn">Cargar ejemplo</button>
+        </div>
+      </section>
+
+      <div class="error-box" id="error-box"></div>
+
+      <div class="btn-row action-row">
+        <button class="btn btn-primary" type="button" id="calc-btn">
+          <div class="spinner"></div>
+          <span class="btn-text">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"></path>
+            </svg>
+            Calcular VLSM
+          </span>
+        </button>
+        <button class="btn btn-ghost" type="button" id="clear-btn">Limpiar todo</button>
+      </div>
+    </main>
+
+    <section id="results">
+      <div class="section-label results-label">Resumen</div>
+      <div class="summary-grid" id="summary-grid"></div>
+
+      <div class="usage-bar-wrap">
+        <div class="usage-meta">
+          <span>Uso del espacio de direcciones</span>
+          <span id="usage-pct-label">0%</span>
+        </div>
+        <div class="usage-bar">
+          <div class="usage-fill" id="usage-fill"></div>
+        </div>
+      </div>
+
+      <div class="section-label">Subredes asignadas</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nombre</th>
+              <th>Hosts req.</th>
+              <th>Usables</th>
+              <th>Eficiencia</th>
+              <th>CIDR</th>
+              <th>Mascara</th>
+              <th>Red</th>
+              <th>Primera IP</th>
+              <th>Ultima IP</th>
+              <th>Broadcast</th>
+            </tr>
+          </thead>
+          <tbody id="alloc-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="remaining-section" class="remaining-section">
+        <div class="section-label">Espacio restante</div>
+        <div class="remaining-grid" id="remaining-grid"></div>
+      </div>
+
+      <div class="export-row">
+        <button class="btn btn-ghost" type="button" id="export-btn">Exportar CSV</button>
+        <button class="btn btn-ghost" type="button" id="copy-btn">Copiar tabla</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
