@@ -66,17 +66,6 @@ vlsm_app/
     `-- test_vlsm.py
 ```
 
-## Preparar para GitHub
-
-El proyecto ya incluye `.gitignore` para excluir entorno virtual, caches, logs y archivos de cobertura. Antes de subirlo, verifica que no aparezcan carpetas como `.venv/`, `__pycache__/` o `.pytest_cache/` en los cambios de Git.
-
-```bash
-git init
-git add .
-git status
-git commit -m "Initial VLSM calculator"
-```
-
 ## Pruebas
 
 ```bash
